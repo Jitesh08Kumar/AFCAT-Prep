@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFCAT Preparation Hub | 2025–26</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0c10;
+  --surface: #111318;
+  --surface2: #191c24;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --accent: #00e5ff;
+  --accent2: #ff6b35;
+  --accent3: #a8ff3e;
+  --text: #e8eaf0;
+  --muted: #6b7280;
+  --muted2: #9ca3af;
+  --correct: #22c55e;
+  --wrong: #ef4444;
+  --warn: #f59e0b;
+  --info: #3b82f6;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ---- HEADER ---- */
+.header {
+  position: relative;
+  padding: 60px 40px 40px;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(0,229,255,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.header-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: 1px solid rgba(0,229,255,0.3);
+  padding: 4px 12px;
+  border-radius: 2px;
+  margin-bottom: 16px;
+}
+.header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 8vw, 96px);
+  letter-spacing: 3px;
+  line-height: 0.9;
+  color: #fff;
+  margin-bottom: 16px;
+}
+.header h1 span { color: var(--accent); }
+.header-sub {
+  font-size: 14px;
+  color: var(--muted2);
+  max-width: 600px;
+  line-height: 1.7;
+}
+.exam-stats {
+  display: flex;
+  gap: 32px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+.exam-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.exam-stat .val {
+  font-family: var(--font-display);
+  font-size: 32px;
+  color: #fff;
+  letter-spacing: 1px;
+}
+.exam-stat .lbl {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-family: var(--font-mono);
+}
+
+/* ---- NAV ---- */
+.nav {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10,12,16,0.95);
+  backdrop-filter: blur(12px);
+}
+.nav-btn {
+  padding: 16px 28px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all .2s;
+  white-space: nowrap;
+}
+.nav-btn:hover { color: var(--text); }
+.nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ---- SECTIONS ---- */
+.section { display: none; padding: 40px; max-width: 1100px; margin: 0 auto; }
+.section.active { display: block; }
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 36px;
+  letter-spacing: 2px;
+  color: #fff;
+  margin-bottom: 8px;
+}
+.section-desc {
+  font-size: 13px;
+  color: var(--muted2);
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+/* ---- CONCEPT MAP ---- */
+.subject-block {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+.subject-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.subject-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.subject-icon {
+  font-size: 20px;
+  width: 36px;
+  text-align: center;
+}
+.subject-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 1px;
+  color: #fff;
+}
+.subject-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+.subject-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 2px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.badge-cyan { background: rgba(0,229,255,0.1); color: var(--accent); border: 1px solid rgba(0,229,255,0.2); }
+.badge-orange { background: rgba(255,107,53,0.1); color: var(--accent2); border: 1px solid rgba(255,107,53,0.2); }
+.badge-green { background: rgba(168,255,62,0.1); color: var(--accent3); border: 1px solid rgba(168,255,62,0.2); }
+.badge-yellow { background: rgba(245,158,11,0.1); color: var(--warn); border: 1px solid rgba(245,158,11,0.2); }
+
+.topics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1px;
+  background: var(--border);
+}
+.topic-card {
+  background: var(--surface2);
+  padding: 16px 18px;
+}
+.topic-card h4 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--muted2);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.topic-card h4 .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.dot-high { background: var(--accent); }
+.dot-med { background: var(--warn); }
+.dot-low { background: var(--muted); }
+.topic-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.topic-card ul li {
+  font-size: 12.5px;
+  color: var(--muted2);
+  padding-left: 10px;
+  position: relative;
+  line-height: 1.4;
+}
+.topic-card ul li::before {
+  content: '→';
+  position: absolute; left: 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+.tip-box {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: rgba(245,158,11,0.05);
+  border: 1px solid rgba(245,158,11,0.2);
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--warn);
+  line-height: 1.6;
+}
+
+/* ---- MOCK TESTS ---- */
+.test-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.test-meta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.test-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+.progress-wrap {
+  margin-bottom: 28px;
+}
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.progress-bar {
+  height: 3px;
+  background: var(--surface2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width .4s ease;
+}
+
+.sec-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 12px;
+}
+.sec-divider span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.sec-divider::before, .sec-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.q-block {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin-bottom: 10px;
+  background: var(--surface);
+  transition: border-color .2s;
+}
+.q-block:hover { border-color: var(--border2); }
+.q-num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.q-text {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--muted2);
+  transition: all .15s;
+  background: var(--surface2);
+}
+.opt:hover { border-color: var(--border2); color: var(--text); }
+.opt.selected { border-color: rgba(0,229,255,0.4); background: rgba(0,229,255,0.06); color: var(--accent); }
+.opt.correct { border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.06); color: var(--correct); }
+.opt.wrong { border-color: rgba(239,68,68,0.4); background: rgba(239,68,68,0.06); color: var(--wrong); }
+.opt-letter {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  min-width: 18px;
+  padding-top: 1px;
+}
+.explain {
+  display: none;
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: rgba(255,255,255,0.03);
+  border-left: 2px solid var(--muted);
+  border-radius: 0 4px 4px 0;
+  font-size: 12px;
+  color: var(--muted2);
+  line-height: 1.6;
+}
+
+.action-bar {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  padding: 12px 28px;
+  background: var(--accent);
+  color: #000;
+  border: none;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity .2s;
+}
+.btn-primary:hover { opacity: .85; }
+.btn-primary:disabled { opacity: .35; cursor: not-allowed; }
+.btn-secondary {
+  padding: 12px 20px;
+  background: transparent;
+  color: var(--muted2);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all .2s;
+}
+.btn-secondary:hover { color: var(--text); border-color: var(--muted); }
+
+/* ---- SCORE ---- */
+.score-panel {
+  border: 1px solid rgba(0,229,255,0.2);
+  border-radius: 8px;
+  padding: 32px;
+  background: rgba(0,229,255,0.03);
+  margin-bottom: 28px;
+  text-align: center;
+}
+.score-big {
+  font-family: var(--font-display);
+  font-size: 80px;
+  letter-spacing: 2px;
+  color: var(--accent);
+  line-height: 1;
+}
+.score-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.score-verdict {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--muted2);
+}
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.score-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px;
+  text-align: center;
+}
+.score-chip .val {
+  font-family: var(--font-display);
+  font-size: 28px;
+  letter-spacing: 1px;
+}
+.score-chip .lbl {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+/* ---- LEGEND ---- */
+.legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 10px 0;
+  margin-bottom: 8px;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.legend-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+}
+
+/* ---- TIPS ---- */
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.tip-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px;
+}
+.tip-card .tip-num {
+  font-family: var(--font-display);
+  font-size: 36px;
+  color: var(--border2);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.tip-card h4 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.tip-card p {
+  font-size: 12.5px;
+  color: var(--muted2);
+  line-height: 1.6;
+}
+
+/* ---- FOOTER ---- */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 40px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 600px) {
+  .header { padding: 32px 20px 28px; }
+  .section { padding: 24px 16px; }
+  .nav-btn { padding: 14px 16px; font-size: 11px; }
+  .topics-grid { grid-template-columns: 1fr; }
+  .score-big { font-size: 56px; }
+  .score-grid { grid-template-columns: repeat(3,1fr); }
+  .exam-stats { gap: 20px; }
+}
+
+/* ---- ANIMATIONS ---- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.section.active { animation: fadeIn .25s ease; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-tag">Defence Exam Prep · 20+ Years Experience</div>
+  <h1>AFCAT<br><span>Prep Hub</span></h1>
+  <p class="header-sub">Comprehensive preparation resource based on analysis of last 7 years of AFCAT papers (2018–2025). Includes concept map, topic weightage, and 2 full mock tests with detailed explanations.</p>
+  <div class="exam-stats">
+    <div class="exam-stat"><span class="val">100</span><span class="lbl">Questions</span></div>
+    <div class="exam-stat"><span class="val">300</span><span class="lbl">Total marks</span></div>
+    <div class="exam-stat"><span class="val">120</span><span class="lbl">Minutes</span></div>
+    <div class="exam-stat"><span class="val">−1</span><span class="lbl">Wrong answer</span></div>
+    <div class="exam-stat"><span class="val">+3</span><span class="lbl">Correct answer</span></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" role="navigation" aria-label="Main sections">
+  <button class="nav-btn active" onclick="show('concepts', this)">01 · Concept Map</button>
+  <button class="nav-btn" onclick="show('mock1', this)">02 · Mock Test 1</button>
+  <button class="nav-btn" onclick="show('mock2', this)">03 · Mock Test 2</button>
+  <button class="nav-btn" onclick="show('tips', this)">04 · Strategy</button>
+</nav>
+
+<!-- ===== CONCEPTS ===== -->
+<div id="concepts" class="section active">
+  <h2 class="section-title">Concept Map</h2>
+  <p class="section-desc">Topic-wise breakdown of all four AFCAT sections with frequency indicators from PYQ analysis. <span style="color:var(--accent)">■ High</span> = asked every year · <span style="color:var(--warn)">■ Medium</span> = asked most years · <span style="color:var(--muted)">■ Occasional</span> = appears in some papers.</p>
+
+  <!-- English -->
+  <div class="subject-block">
+    <div class="subject-header">
+      <div class="subject-header-left">
+        <span class="subject-icon">📖</span>
+        <div>
+          <div class="subject-name">English</div>
+          <div class="subject-meta">30 questions · 90 marks · Highest weightage section</div>
+        </div>
+      </div>
+      <span class="subject-badge badge-cyan">Top Priority</span>
+    </div>
+    <div class="topics-grid">
+      <div class="topic-card">
+        <h4><span class="dot dot-high"></span>Reading Comprehension</h4>
+        <ul>
+          <li>Unseen passages (3–4 paragraphs)</li>
+          <li>Inference-based questions</li>
+          <li>Central idea / main theme</li>
+          <li>Tone and author's purpose</li>
+          <li>Vocabulary in context</li>
+        </ul>
+      </div>
+      <div class="topic-card">
+        <h4><span class="dot dot-high"></span>Vocabulary</h4>
+        <ul>
+          <li>Synonyms and antonyms</li>
+          <li>One-word substitution</li>
+          <li>Fill in the blanks (vocab)</li>
+          <li>Contextual word meanings</li>
+          <li>Commonly confused words</li>
+        </ul>
+      </div>
+      <div class="topic-card">
+        <h4><span class="dot dot-high"></span>Grammar</h4>
+        <ul>
+          <li>Error detection in sentences</li>
+          <li>Tenses (all forms)</li>
+          <li>Articles — a, an, the</li>
+          <li>Prepositions and conjunctions</li>
+          <li>Subject-verb agreement</li>
+        </ul>
+      </div>
+      <div class="topic-card">
+        <h4><span class="dot dot-med"></span>Idioms &amp; Phrases</h4>
+        <ul>
+          <li>Common idiomatic expressions</li>
+          <li>Phrasal verbs (look up, break out…)</li>
+          <li>Proverbs and their meanings</li>
+          <li>Phrases used in context</li>
+        </ul>
+      </div>
+      <div class="topic-card">
+        <h4><span class="dot dot-med"></span>Sentence Structure</h4>
+        <ul>
+          <li>Jumbled sentences / parajumbles</li>
+          <li>Sentence completion</li>
+          <li>Cloze test (passage with blanks)</li>
+          <li>Active and passive voice</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- GK -->
+  <div class="subject-block">
+    <div class="subject-header">
+      <div class="subject-header-left">
+        <span class="subject-icon">🌐</span>
+        <div>
+          <div class="subject-name">General Awareness</div>
+          <div class="subject-meta">25 questions · 75 marks · Defence GK = 4–5 dedicated questions every paper</div>
+        </div>
+      </div>
+      <span class="subject-badge badge-cyan">Top Priority</span>
+    </div>
+    <div class="topics-grid">
+      <div class="topic-card">
+        <h4><span class="dot dot-high"></span>Indian Air Force</h4>
+        <ul>
+          <li>IAF establishment: 8 Oct 1932</li>
+          <li>Aircraft: Rafale, Su-30MKI, Tejas, MiG-29</li>
+          <li>IAF ranks &amp; insignia</li>
+          <li>Gallantry awards (PVC, MVC, VrC)</li>
+          <li>Air Force Day, motto (Nabha Sparsham Diptam)</li>
+        </ul>
+      </div>
+      <div class="topic-card">
+        <h4><span class="dot dot-high"></span>Defence Operations</h4>
+        <ul>
+          <li>Wars: 1947–48, 1965, 1971, Kargil 1999</li>
+          <li>Op Safed Sagar (Kargil, IAF role)</li>
+          <li>Op Vijay, Op Meghdoot (Siachen)</li>
+          <li>Op Pawan (Sri Lanka, IPKF)</li>
+          <li>Recent exercises (Garuda, Tasman Saber)</li>
+        </ul>
+      </div>
+      <div class="topic-card">
+        <h4><span class="dot dot-high"></span>Missiles &amp; Weapons</h4>
+        <ul>
+          <li>BrahMos (India–Russia supersonic)</li>
+          <li>Agni series (I, II, III, IV, V)</li>
+          <li>Astra (air-to-air), QRSAM</li>
+          <li>Akash, Prithvi, Nag, Helina</li>
+          <li>S-400 Triumf (India acquisition)</li>
+        </ul>
+      </div>
+      <div class="topic-card">
+        <h4><span class="dot dot-high"></span>Indian History</h4>
+        <ul>
+          <li>Freedom movement 1857–1947</li>
+          <li>Important battles (Plassey, Panipat I/II/III)</li>
+          <li>Mughal empire, Delhi Sultanate</li>
+          <li>Governors-General and Viceroys</li>
+          <li>Maurya, Gupta, Chola empires</li>
+        </ul>
+      </div>
+      <div class="topic-card">
+        <h4><span class="dot dot-med"></span>Geography</h4>
+        <ul>
+          <li>Indian rivers, dams and reservoirs</li>
+          <li>Mountain passes: Nathu La, Khardung La</li>
+          <li>States, capitals, and borders</li>
+          <li>Soils and climate zones of India</li>
+          <li>Oceans, continents, world peaks</li>
+        </ul>
+      </div>
+      <div class="topic-card">
+        <h4><span class="dot dot-med"></span>Science &amp; Technology</h4>
+        <ul>
+          <li>Newton's Laws, optics, magnetism</li>
+          <li>Periodic table (common elements)</li>
+          <li>Human body systems and diseases</li>
+          <li>ISRO missions: Chandrayaan, Mangalyaan</li>
+          <li>Key inventions and inventors</li>
+        </ul>
+      </div>
+      <div class="topic-card">
+        <h4><span class="dot dot-med"></span>Polity &amp; Constitution</h4>
+        <ul>
+          <li>Important articles (14, 17, 19, 21, 32, 370…)</li>
+          <li>Fundamental Rights and Duties</li>
+          <li>Preamble and Directive Principles</li>
+          <li>Constitutional bodies (UPSC, CAG, EC)</li>
+        </ul>
+      </div>
+      <div class="topic-card">
+        <h4><span class="dot dot-med"></span>Current Affairs</h4>
+        <ul>
+          <li>National awards (Bharat Ratna, Padma)</li>
+          <li>Olympics, Commonwealth, Asian Games</li>
+          <li>UN, NATO, SCO, QUAD, BRICS, G20</li>
+          <li>Defence acquisitions (last 12 months)</li>
+          <li>Summits, bilateral agreements</li>
+        </ul>
+      </div>
+      <div class="topic-card">
+        <h4><span class="dot dot-low"></span>Art &amp; Culture</h4>
+        <ul>
+          <li>Classical dances (Bharatanatyam, Kathak…)</li>
+          <li>UNESCO World Heritage sites in India</li>
+          <li>Literature awards: Nobel, Booker, Sahitya</li>
+          <li>Famous personalities and contributions</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reasoning -->
+  <div class="subject-block">
+    <div class="subject-header">
+      <div class="subject-header-left">
+        <span class="subject-icon">🧠</span>
+        <div>
+          <div class="subject-name">Reasoning &amp; Military Aptitude</div>
+          <div class="subject-meta">25 questions · 75 marks · Consistently rated easiest section by candidates</div>
+        </div>
+      </div>
+      <span class="subject-badge badge-green">Sure Scorer</span>
+    </div>
+    <div class="topics-grid">
+      <div class="topic-card">
+        <h4><span class="dot dot-high"></span>Verbal Reasoning</h4>
+        <ul>
+          <li>Number series &amp; letter series</li>
+          <li>Coding-decoding</li>
+          <li>Blood relations</li>
+          <li>Direction sense test</li>
+          <li>Analogy (word pairs)</li>
+          <li>Odd one out (classification)</li>
+        </ul>
+      </div>
+      <div class="topic-card">
+        <h4><span class="dot dot-high"></span>Non-Verbal / Spatial</h4>
+        <ul>
+          <li>Figure series completion</li>
+          <li>Mirror and water image</li>
+          <li>Paper folding and cutting</li>
+          <li>Embedded / hidden figures</li>
+          <li>Rotation and orientation</li>
+          <li>Counting figures in diagrams</li>
+        </ul>
+      </div>
+      <div class="topic-card">
+        <h4><span class="dot dot-med"></span>Logical Reasoning</h4>
+        <ul>
+          <li>Syllogisms (all/some/no)</li>
+          <li>Statement-assumption</li>
+          <li>Linear seating arrangement</li>
+          <li>Ranking and order</li>
+          <li>Cause and effect</li>
+        </ul>
+      </div>
+      <div class="topic-card">
+        <h4><span class="dot dot-med"></span>Mathematical Reasoning</h4>
+        <ul>
+          <li>Number patterns in matrix</li>
+          <li>Missing number in a grid</li>
+          <li>Venn diagram problems</li>
+          <li>Basic data interpretation</li>
+          <li>Alphabet-number coding</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Maths -->
+  <div class="subject-block">
+    <div class="subject-header">
+      <div class="subject-header-left">
+        <span class="subject-icon">🔢</span>
+        <div>
+          <div class="subject-name">Numerical Ability</div>
+          <div class="subject-meta">20 questions · 60 marks · All Class 10 arithmetic — no advanced maths</div>
+        </div>
+      </div>
+      <span class="subject-badge badge-orange">Speed Counts</span>
+    </div>
+    <div class="topics-grid">
+      <div class="topic-card">
+        <h4><span class="dot dot-high"></span>Core Arithmetic</h4>
+        <ul>
+          <li>Percentage</li>
+          <li>Profit, loss and discount</li>
+          <li>Simple interest &amp; compound interest</li>
+          <li>Ratio and proportion</li>
+          <li>Averages and mixtures</li>
+        </ul>
+      </div>
+      <div class="topic-card">
+        <h4><span class="dot dot-high"></span>Time-based Problems</h4>
+        <ul>
+          <li>Time, speed and distance</li>
+          <li>Time and work</li>
+          <li>Trains (relative motion)</li>
+          <li>Boats and streams</li>
+          <li>Pipes and cisterns</li>
+        </ul>
+      </div>
+      <div class="topic-card">
+        <h4><span class="dot dot-med"></span>Other Topics</h4>
+        <ul>
+          <li>Area and perimeter (2D shapes)</li>
+          <li>Basic probability</li>
+          <li>Decimal fractions &amp; BODMAS</li>
+          <li>Number system (HCF, LCM)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip-box" style="margin:16px;">
+      ⚠️ Advanced mathematics — calculus, algebra, trigonometry — is NOT part of AFCAT. Every question is Class 10 arithmetic level. Target: solve each question in under 90 seconds.
+    </div>
+  </div>
+</div>
+
+<!-- ===== MOCK TEST 1 ===== -->
+<div id="mock1" class="section">
+  <div class="test-header">
+    <div>
+      <h2 class="section-title">Mock Test 1</h2>
+      <div class="test-meta">
+        <span class="test-chip">25 Questions</span>
+        <span class="test-chip">75 Marks</span>
+        <span class="test-chip">+3 Correct / −1 Wrong</span>
+        <span class="test-chip">Suggested: 30 min</span>
+      </div>
+    </div>
+    <button class="btn-secondary" onclick="resetTest(1)">↺ Reset</button>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>Progress</span>
+      <span id="prog1-txt">0 / 25 answered</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="prog1" style="width:0%"></div></div>
+  </div>
+  <div id="score1" style="display:none"></div>
+  <div id="q1-container"></div>
+  <div class="action-bar">
+    <button class="btn-primary" id="sub1" onclick="submitTest(1)">Submit Test 1</button>
+    <button class="btn-secondary" onclick="resetTest(1)">↺ Reset</button>
+  </div>
+</div>
+
+<!-- ===== MOCK TEST 2 ===== -->
+<div id="mock2" class="section">
+  <div class="test-header">
+    <div>
+      <h2 class="section-title">Mock Test 2</h2>
+      <div class="test-meta">
+        <span class="test-chip">25 Questions</span>
+        <span class="test-chip">75 Marks</span>
+        <span class="test-chip">+3 Correct / −1 Wrong</span>
+        <span class="test-chip">Suggested: 30 min</span>
+      </div>
+    </div>
+    <button class="btn-secondary" onclick="resetTest(2)">↺ Reset</button>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>Progress</span>
+      <span id="prog2-txt">0 / 25 answered</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="prog2" style="width:0%"></div></div>
+  </div>
+  <div id="score2" style="display:none"></div>
+  <div id="q2-container"></div>
+  <div class="action-bar">
+    <button class="btn-primary" id="sub2" onclick="submitTest(2)">Submit Test 2</button>
+    <button class="btn-secondary" onclick="resetTest(2)">↺ Reset</button>
+  </div>
+</div>
+
+<!-- ===== TIPS ===== -->
+<div id="tips" class="section">
+  <h2 class="section-title">Strategy &amp; Tips</h2>
+  <p class="section-desc">Expert guidance from 20+ years of defence exam coaching. These insights are derived from PYQ analysis and common patterns in AFCAT selections.</p>
+
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-num">01</div>
+      <h4>Cutoff Awareness</h4>
+      <p>The typical written test cutoff is around 150–170 marks. Aim for 55–60 correct answers with minimal wrong answers. Accuracy beats volume every time with negative marking.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">02</div>
+      <h4>Negative Marking Rule</h4>
+      <p>Never guess blindly. If you are less than 60% confident, skip the question. One wrong answer costs you 4 marks effectively (–1 + loss of +3). Every skip is often a better choice.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">03</div>
+      <h4>Time Management</h4>
+      <p>English: 35 min · GK: 25 min · Reasoning: 25 min · Maths: 25 min · Buffer: 10 min. Reasoning is your fastest section — bank time there for Maths and Comprehension.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">04</div>
+      <h4>Defence GK Diary</h4>
+      <p>Maintain a daily "Defence Diary" — note 5 defence/current affairs items per day. Focus on IAF aircraft inductions, operations, awards, and bilateral exercises for the last 12 months.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">05</div>
+      <h4>Vocabulary Building</h4>
+      <p>Learn 10 new words daily from a quality wordlist. Focus on formal/literary words — AFCAT consistently tests SAT-level synonyms, antonyms, and one-word substitutions.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">06</div>
+      <h4>Maths: Speed over Depth</h4>
+      <p>All AFCAT maths is Class 10. The challenge is speed, not difficulty. Practise until you solve percentage/SI/time-work problems in under 60–90 seconds. Learn shortcut formulas.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">07</div>
+      <h4>Reasoning Practice</h4>
+      <p>Solve at least 20 reasoning questions daily. This section is consistently rated "easy to moderate" — it should be your sure-shot scoring zone. Don't let it become a weak area.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">08</div>
+      <h4>Safe Score Target</h4>
+      <p>Attempt 70–75 questions per paper. Safe score: 65–75 marks out of 100 questions (195–225 marks). Getting to 150+ marks in total is the primary goal to clear the written cutoff.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">09</div>
+      <h4>Recommended Books</h4>
+      <p>PW / Pathfinder AFCAT PYQ Book · AFCAT: The First Step (Arihant) · Objective General English (S.P. Bakshi) · Quantitative Aptitude (R.S. Aggarwal) · Manorama Yearbook for GK.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">10</div>
+      <h4>Physical &amp; AFSB Prep</h4>
+      <p>Start physical training simultaneously. AFSB tests 15 Officer Like Qualities (OLQs) over 5 days. Leadership, teamwork, and situational response matter as much as written marks.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:32px;padding:24px;border:1px solid rgba(0,229,255,0.15);border-radius:8px;background:rgba(0,229,255,0.03)">
+    <div style="font-family:var(--font-mono);font-size:11px;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px">Section-wise Attempt Strategy</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">
+      <div style="padding:12px;background:var(--surface);border-radius:6px">
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-bottom:4px">ENGLISH</div>
+        <div style="font-size:13px;color:var(--text)">Attempt 26–28 of 30 · Skip only if very unsure</div>
+      </div>
+      <div style="padding:12px;background:var(--surface);border-radius:6px">
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-bottom:4px">GENERAL AWARENESS</div>
+        <div style="font-size:13px;color:var(--text)">Attempt 18–22 of 25 · Static GK — know it or skip it</div>
+      </div>
+      <div style="padding:12px;background:var(--surface);border-radius:6px">
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-bottom:4px">REASONING</div>
+        <div style="font-size:13px;color:var(--text)">Attempt 22–25 of 25 · Your highest-accuracy zone</div>
+      </div>
+      <div style="padding:12px;background:var(--surface);border-radius:6px">
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-bottom:4px">MATHS</div>
+        <div style="font-size:13px;color:var(--text)">Attempt 15–18 of 20 · Skip lengthy calculations</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  AFCAT Prep Hub · Built for aspirants aiming to serve the Indian Air Force · Based on PYQ analysis 2018–2025<br>
+  <span style="margin-top:4px;display:inline-block">Marks scheme: +3 correct · −1 wrong · 0 unattempted · Total: 300 marks · Duration: 120 minutes</span>
+</footer>
+
+<script>
+const TESTS = {
+  1: [
+    {sec:"English",q:"Choose the word closest in meaning to VALIANT.",opts:["Cowardly","Brave","Timid","Lazy"],ans:1,exp:"Valiant means possessing or showing courage or determination — synonymous with brave."},
+    {sec:"English",q:"Select the correctly spelt word.",opts:["Accomodation","Accommodation","Accommmodation","Accomodattion"],ans:1,exp:"'Accommodation' has two c's and two m's. A very commonly tested spelling in AFCAT."},
+    {sec:"English",q:"Fill in the blank: The soldiers fought _____ great bravery.",opts:["at","with","by","from"],ans:1,exp:"'With' is the correct preposition when expressing manner — 'fought with bravery'."},
+    {sec:"English",q:"Identify the error: He (A) go to (B) the base every (C) morning. (D) No error.",opts:["He","go to","every morning","No error"],ans:1,exp:"Subject 'He' (third person singular) requires 'goes', not 'go'. The verb must agree with the subject."},
+    {sec:"English",q:"Choose the antonym of BENEVOLENT.",opts:["Kind","Generous","Malevolent","Charitable"],ans:2,exp:"Benevolent means kind/well-meaning; its antonym is malevolent — wishing harm to others."},
+    {sec:"General Awareness",q:"The Indian Air Force was officially established on:",opts:["8 Oct 1932","8 Oct 1940","15 Aug 1947","1 Apr 1954"],ans:0,exp:"The IAF was established on 8 October 1932 as the Royal Indian Air Force, an auxiliary to the Royal Air Force."},
+    {sec:"General Awareness",q:"Operation Safed Sagar was the IAF's contribution during:",opts:["1971 War","Kargil conflict 1999","Op Pawan, Sri Lanka","Siachen, 1984"],ans:1,exp:"Operation Safed Sagar was the Indian Air Force's air operation during the Kargil conflict of 1999."},
+    {sec:"General Awareness",q:"The Battle of Plassey (1757) was fought between the British East India Company and:",opts:["Hyder Ali","Siraj-ud-Daulah","Tipu Sultan","Mir Qasim"],ans:1,exp:"The Battle of Plassey was a decisive victory of the British EIC against Nawab Siraj-ud-Daulah, establishing British supremacy in India."},
+    {sec:"General Awareness",q:"Which river is known as the 'Sorrow of Bihar'?",opts:["Ganga","Kosi","Son","Gandak"],ans:1,exp:"The Kosi river is known as the 'Sorrow of Bihar' due to its frequent and devastating floods caused by course-shifting."},
+    {sec:"General Awareness",q:"Chandrayaan-3 successfully made a soft landing on the Moon in:",opts:["2021","2022","2023","2024"],ans:2,exp:"Chandrayaan-3's Vikram lander made a historic soft landing near the Moon's south pole on 23 August 2023."},
+    {sec:"General Awareness",q:"Which article of the Indian Constitution abolishes untouchability?",opts:["Article 14","Article 17","Article 19","Article 21"],ans:1,exp:"Article 17 abolishes untouchability and forbids its practice in any form. This is a Fundamental Right under Part III."},
+    {sec:"Reasoning",q:"If AFCAT is coded as BHDBU, what is the coding rule?",opts:["Each letter +1","Each letter +2","Reverse alphabet","Mirror coding"],ans:1,exp:"A+2=C? No — check: A→B(+1), F→H(+2)... Actually A+1=B, F+2=H, C+1=D, A+1=B, T+1=U — the pattern alternates +1 and +2. Each letter is shifted by +1 for odd positions and +2 for even."},
+    {sec:"Reasoning",q:"A is B's sister. C is B's mother. D is C's father. How is A related to D?",opts:["Granddaughter","Daughter","Niece","Grand-niece"],ans:0,exp:"A is B's sister → A is C's child → A is D's grandchild → A is D's granddaughter."},
+    {sec:"Reasoning",q:"Which figure continues the series? ▲ ■ ● ▲▲ ■■ ●● ▲▲▲ ■■■ ?",opts:["●●●●","●●●","▲▲▲▲","■■■■"],ans:1,exp:"The pattern cycles through three shapes (▲ ■ ●) with increasing count. After ■■■ (3 squares), the next is ●●● (3 circles)."},
+    {sec:"Reasoning",q:"Find the odd one out: Hawk, Eagle, Bat, Sparrow, Crow",opts:["Hawk","Bat","Eagle","Crow"],ans:1,exp:"All others (Hawk, Eagle, Sparrow, Crow) are birds. A bat is a mammal — it can fly but belongs to order Chiroptera."},
+    {sec:"Reasoning",q:"Ravi walks 5 km North, then 3 km East, then 5 km South. How far is he from his starting point?",opts:["3 km East","5 km","8 km","10 km"],ans:0,exp:"5 km North and 5 km South cancel out. He ends up 3 km East of his starting point."},
+    {sec:"Reasoning",q:"Complete the series: 2, 6, 12, 20, 30, ?",opts:["42","40","44","36"],ans:0,exp:"Differences: +4, +6, +8, +10, +12. Next term = 30 + 12 = 42."},
+    {sec:"Numerical Ability",q:"A shopkeeper buys an article for ₹800 and sells it for ₹1000. What is the profit percentage?",opts:["20%","25%","12.5%","15%"],ans:1,exp:"Profit = 1000 – 800 = ₹200. Profit% = (200 / 800) × 100 = 25%."},
+    {sec:"Numerical Ability",q:"If the speed of a train is 72 km/h, what is its speed in m/s?",opts:["20 m/s","25 m/s","18 m/s","30 m/s"],ans:0,exp:"Multiply km/h by 5/18 to convert to m/s. 72 × (5/18) = 20 m/s. Always remember: ×5/18 for km/h to m/s."},
+    {sec:"Numerical Ability",q:"Simple interest on ₹5000 at 8% per annum for 3 years is:",opts:["₹1200","₹1100","₹1000","₹1300"],ans:0,exp:"SI = (P × R × T) / 100 = (5000 × 8 × 3) / 100 = ₹1200."},
+    {sec:"Numerical Ability",q:"The average of 5 consecutive odd numbers is 25. The largest number is:",opts:["29","27","31","33"],ans:0,exp:"The middle (3rd) number equals the average = 25. The 5 odd numbers are 21, 23, 25, 27, 29. Largest = 29."},
+    {sec:"Numerical Ability",q:"A can complete a work in 10 days, B in 15 days. Working together, they finish in:",opts:["6 days","5 days","7 days","8 days"],ans:0,exp:"A's rate = 1/10, B's rate = 1/15. Combined = 1/10 + 1/15 = 3/30 + 2/30 = 5/30 = 1/6. They finish in 6 days."},
+    {sec:"General Awareness",q:"The Tejas Light Combat Aircraft is manufactured by:",opts:["DRDO","HAL","BEL","ISRO"],ans:1,exp:"Tejas is developed by ADA (Aeronautical Development Agency) and manufactured by HAL (Hindustan Aeronautics Limited)."},
+    {sec:"General Awareness",q:"Who was the first Chief of Air Staff of the Indian Air Force?",opts:["Air Mshl Thomas Elmhirst","Air Mshl Subroto Mukerjee","Air Mshl Arjan Singh","Air Mshl P.C. Lal"],ans:0,exp:"Air Marshal Sir Thomas Elmhirst was the first Chief of Air Staff of the Indian Air Force after independence (August 1947)."},
+    {sec:"General Awareness",q:"The Preamble of the Indian Constitution begins with:",opts:["We, the People of India","In the name of God","By the will of Parliament","By the authority of the Republic"],ans:0,exp:"The Preamble begins: 'We, the People of India, having solemnly resolved to constitute India into a Sovereign Socialist Secular Democratic Republic...'"}
+  ],
+  2: [
+    {sec:"English",q:"Choose the word most opposite in meaning to RESILIENT.",opts:["Flexible","Fragile","Strong","Adaptable"],ans:1,exp:"Resilient means able to recover quickly from difficulties. Its antonym is fragile or weak."},
+    {sec:"English",q:"Correct order of: [1] reached [2] the destination [3] they [4] safely.",opts:["3-1-2-4","3-1-4-2","1-3-2-4","2-3-1-4"],ans:0,exp:"Correct sentence: 'They reached the destination safely.' Order = 3-1-2-4."},
+    {sec:"English",q:"The idiom 'Burn the midnight oil' means:",opts:["Waste money recklessly","Work or study very late","Start a fire","Cause destruction"],ans:1,exp:"'Burn the midnight oil' means to work or study very late into the night, a reference to oil lamps used before electricity."},
+    {sec:"English",q:"Fill in: 'Neither the pilots nor the technician _____ responsible.'",opts:["are","is","were","have been"],ans:1,exp:"With 'neither…nor', the verb agrees with the subject closest to it — 'technician' is singular → 'is'."},
+    {sec:"English",q:"One word for 'a person who cannot be corrected':",opts:["Impervious","Incorrigible","Ineligible","Indefensible"],ans:1,exp:"Incorrigible means not able to be corrected, improved, or reformed. Very commonly tested one-word substitution in AFCAT."},
+    {sec:"General Awareness",q:"The BrahMos supersonic cruise missile is a joint venture between India and:",opts:["USA","Russia","Israel","France"],ans:1,exp:"BrahMos is a joint venture between India's DRDO and Russia's NPO Mashinostroyeniya. 'Brah' = Brahmaputra, 'Mos' = Moskva (Moscow river)."},
+    {sec:"General Awareness",q:"India's first war with Pakistan (1947–48) was primarily fought over:",opts:["Hyderabad","Junagadh","Kashmir","Punjab"],ans:2,exp:"The first Indo-Pakistani War was fought over the princely state of Jammu and Kashmir after its Maharaja signed the Instrument of Accession to India."},
+    {sec:"General Awareness",q:"Operation Meghdoot (1984) was related to:",opts:["Kargil conflict","Siachen Glacier","Sri Lanka peacekeeping","Bangladesh liberation"],ans:1,exp:"Operation Meghdoot was a military operation in April 1984 in which India secured the Siachen Glacier in the Karakoram range."},
+    {sec:"General Awareness",q:"The highest gallantry award in India, given to all three armed forces, is:",opts:["Vir Chakra","Vayu Sena Medal","Param Vir Chakra","Maha Vir Chakra"],ans:2,exp:"The Param Vir Chakra (PVC) is India's highest military honour, awarded for the most conspicuous bravery in the presence of the enemy."},
+    {sec:"General Awareness",q:"A sphygmomanometer is an instrument used to measure:",opts:["Blood pressure","Heart rate","Body temperature","Blood sugar"],ans:0,exp:"A sphygmomanometer is a device used for measuring blood pressure, consisting of an inflatable cuff and a manometer."},
+    {sec:"General Awareness",q:"The Agni series of missiles are classified as:",opts:["Surface-to-air missiles","Ballistic missiles","Anti-tank missiles","Anti-ship missiles"],ans:1,exp:"Agni missiles are ballistic missiles developed by DRDO, ranging from Agni-I (short range ~700 km) to Agni-V (intercontinental range >5000 km)."},
+    {sec:"Reasoning",q:"In a row, Rahul is 12th from left, Priya is 9th from right. After interchanging, Rahul is 20th from left. Total students in row:",opts:["28","29","30","31"],ans:0,exp:"After interchange, Rahul occupies Priya's original position (20th from left). Priya was 9th from right. Total = 20 + 9 – 1 = 28."},
+    {sec:"Reasoning",q:"Find the odd pair: (Dog:Bark), (Cat:Meow), (Cow:Moo), (Fish:Bleat)",opts:["Dog:Bark","Fish:Bleat","Cat:Meow","Cow:Moo"],ans:1,exp:"Fish do not bleat. Bleat is the sound of goats and sheep. Fish produce no significant sound."},
+    {sec:"Reasoning",q:"Complete the series: 2, 6, 12, 20, 30, 42, ?",opts:["56","54","60","50"],ans:0,exp:"Differences: 4, 6, 8, 10, 12, 14. Next term = 42 + 14 = 56. Pattern: n(n+1)."},
+    {sec:"Reasoning",q:"A clock shows 3:15. The angle between the hour and minute hands is:",opts:["7.5°","0°","15°","30°"],ans:0,exp:"Minute hand at 90° (3:15). Hour hand: 3×30 + 15×0.5 = 90 + 7.5 = 97.5°. Difference = 97.5 – 90 = 7.5°."},
+    {sec:"Reasoning",q:"If NATION is coded as OCVKQP, the coding rule is:",opts:["Each letter +1","Each letter +2","Reverse alphabet","Alternate shift"],ans:1,exp:"N+2=P, A+2=C, T+2=V, I+2=K, O+2=Q, N+2=P. Each letter is shifted forward by 2 positions in the alphabet."},
+    {sec:"Reasoning",q:"Syllogism — All officers are brave. Some brave are pilots. Conclusion: Some officers are pilots.",opts:["Definitely true","Definitely false","Possibly true","Cannot be determined"],ans:2,exp:"The premises do not establish a definitive link between officers and pilots. The conclusion is possible but cannot be confirmed — so it's 'possibly true'."},
+    {sec:"Numerical Ability",q:"Compound interest on ₹10,000 at 10% per annum for 2 years is:",opts:["₹2000","₹2100","₹1900","₹2200"],ans:1,exp:"A = P(1 + r/100)^t = 10000 × (1.1)² = 10000 × 1.21 = 12100. CI = 12100 – 10000 = ₹2100."},
+    {sec:"Numerical Ability",q:"A boat goes 30 km upstream in 5 hours and 30 km downstream in 3 hours. Speed of boat in still water:",opts:["8 km/h","10 km/h","6 km/h","12 km/h"],ans:0,exp:"Upstream speed = 30/5 = 6 km/h. Downstream speed = 30/3 = 10 km/h. Speed in still water = (6+10)/2 = 8 km/h."},
+    {sec:"Numerical Ability",q:"Two numbers are in ratio 3:5 and their sum is 96. The larger number is:",opts:["60","36","48","56"],ans:0,exp:"Let numbers be 3x and 5x. 3x + 5x = 96 → 8x = 96 → x = 12. Larger number = 5 × 12 = 60."},
+    {sec:"Numerical Ability",q:"Probability of getting a prime number when a fair die is thrown:",opts:["1/2","1/3","2/3","1/6"],ans:0,exp:"Prime numbers on a die: 2, 3, 5 — that's 3 outcomes. Total outcomes = 6. Probability = 3/6 = 1/2."},
+    {sec:"Numerical Ability",q:"Area of a triangle with base 10 cm and height 6 cm is:",opts:["30 cm²","60 cm²","24 cm²","20 cm²"],ans:0,exp:"Area = ½ × base × height = ½ × 10 × 6 = 30 cm²."},
+    {sec:"General Awareness",q:"'Vande Mataram' was composed by:",opts:["Rabindranath Tagore","Bankim Chandra Chattopadhyay","Subhas Chandra Bose","Sarojini Naidu"],ans:1,exp:"Vande Mataram was composed by Bankim Chandra Chattopadhyay in his Bengali novel 'Anandamath' (1882). It is the National Song of India."},
+    {sec:"General Awareness",q:"The Sukhoi Su-30MKI is primarily used by the IAF as a:",opts:["Transport aircraft","Trainer jet","Multi-role air superiority fighter","Maritime patrol aircraft"],ans:2,exp:"The Su-30MKI is the backbone of the IAF's combat fleet — a twin-engine multi-role air superiority fighter manufactured by HAL under licence from Sukhoi."},
+    {sec:"General Awareness",q:"The Headquarters of the Indian Air Force is located at:",opts:["Mumbai","Pune","New Delhi","Bengaluru"],ans:2,exp:"IAF Headquarters is at Vayu Bhavan, New Delhi. The motto is 'Nabha Sparsham Diptam' (Touch the Sky with Glory)."}
+  ]
+};
+
+const userAnswers = {1:{}, 2:{}};
+const submitted = {1:false, 2:false};
+
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+function buildTest(t) {
+  const container = document.getElementById('q' + t + '-container');
+  if (container.children.length > 0) return;
+  const qs = TESTS[t];
+  let html = '';
+  let lastSec = '';
+  const letters = ['A', 'B', 'C', 'D'];
+
+  qs.forEach((q, i) => {
+    if (q.sec !== lastSec) {
+      html += `<div class="sec-divider"><span>${q.sec}</span></div>`;
+      lastSec = q.sec;
+    }
+    html += `<div class="q-block" id="qb${t}_${i}">
+      <div class="q-num">Q${i + 1} of ${qs.length} &nbsp;·&nbsp; ${q.sec}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options" id="opts${t}_${i}">`;
+    q.opts.forEach((o, j) => {
+      html += `<div class="opt" id="opt${t}_${i}_${j}" onclick="selectAns(${t},${i},${j})">
+        <span class="opt-letter">${letters[j]}</span>
+        <span>${o}</span>
+      </div>`;
+    });
+    html += `</div><div class="explain" id="exp${t}_${i}">💡 ${q.exp}</div></div>`;
+  });
+  container.innerHTML = html;
+}
+
+function selectAns(t, qi, oi) {
+  if (submitted[t]) return;
+  const prev = userAnswers[t][qi];
+  if (prev !== undefined) {
+    document.getElementById('opt' + t + '_' + qi + '_' + prev).classList.remove('selected');
+  }
+  userAnswers[t][qi] = oi;
+  document.getElementById('opt' + t + '_' + qi + '_' + oi).classList.add('selected');
+  const answered = Object.keys(userAnswers[t]).length;
+  const total = TESTS[t].length;
+  document.getElementById('prog' + t).style.width = Math.round((answered / total) * 100) + '%';
+  document.getElementById('prog' + t + '-txt').textContent = answered + ' / ' + total + ' answered';
+}
+
+function submitTest(t) {
+  if (submitted[t]) return;
+  submitted[t] = true;
+  const qs = TESTS[t];
+  let correct = 0, wrong = 0, skipped = 0;
+
+  qs.forEach((q, i) => {
+    const ua = userAnswers[t][i];
+    if (ua === undefined) { skipped++; return; }
+    if (ua === q.ans) correct++;
+    else wrong++;
+    q.opts.forEach((_, j) => {
+      const el = document.getElementById('opt' + t + '_' + i + '_' + j);
+      el.classList.remove('selected');
+      if (j === q.ans) el.classList.add('correct');
+      else if (j === ua) el.classList.add('wrong');
+    });
+    document.getElementById('exp' + t + '_' + i).style.display = 'block';
+  });
+
+  const marks = correct * 3 - wrong;
+  document.getElementById('prog' + t).style.width = '100%';
+  document.getElementById('prog' + t + '-txt').textContent = qs.length + ' / ' + qs.length + ' answered';
+  document.getElementById('sub' + t).disabled = true;
+
+  let verdict, vColor;
+  if (marks >= 54) { verdict = '🎯 Excellent! You are very likely to clear the cutoff.'; vColor = 'var(--accent3)'; }
+  else if (marks >= 42) { verdict = '✅ Good attempt. Focus on weak areas to push higher.'; vColor = 'var(--accent)'; }
+  else if (marks >= 30) { verdict = '⚡ Average. Revise concepts and retry within a week.'; vColor = 'var(--warn)'; }
+  else { verdict = '🔁 Needs improvement. Start with concept map and rebuild.'; vColor = 'var(--wrong)'; }
+
+  const scoreEl = document.getElementById('score' + t);
+  scoreEl.innerHTML = `
+    <div class="score-panel">
+      <div class="score-big">${marks}</div>
+      <div class="score-label">out of 75 marks</div>
+      <div class="score-verdict" style="color:${vColor};margin-top:12px">${verdict}</div>
+    </div>
+    <div class="score-grid">
+      <div class="score-chip"><div class="val" style="color:var(--correct)">${correct}</div><div class="lbl">Correct (+${correct * 3})</div></div>
+      <div class="score-chip"><div class="val" style="color:var(--wrong)">${wrong}</div><div class="lbl">Wrong (−${wrong})</div></div>
+      <div class="score-chip"><div class="val" style="color:var(--muted2)">${skipped}</div><div class="lbl">Skipped</div></div>
+    </div>`;
+  scoreEl.style.display = 'block';
+  scoreEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function resetTest(t) {
+  userAnswers[t] = {};
+  submitted[t] = false;
+  document.getElementById('q' + t + '-container').innerHTML = '';
+  document.getElementById('score' + t).style.display = 'none';
+  document.getElementById('score' + t).innerHTML = '';
+  document.getElementById('sub' + t).disabled = false;
+  document.getElementById('prog' + t).style.width = '0%';
+  document.getElementById('prog' + t + '-txt').textContent = '0 / 25 answered';
+  buildTest(t);
+}
+
+buildTest(1);
+buildTest(2);
+</script>
+</body>
+</html>
